@@ -1,0 +1,23 @@
+# Environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Data: never commit. Scripts regenerate everything.
+data/raw/
+data/processed/
+*.maf
+*.maf.gz
+*.h5
+*.hdf5
+
+# Model weights (torch hub cache can also live here)
+*.pt
+
+# Results are cheap to regenerate; keep figures only if you want them in the README
+results/*.csv
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/

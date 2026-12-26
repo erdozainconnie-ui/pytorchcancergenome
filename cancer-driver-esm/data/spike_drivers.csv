@@ -1,0 +1,26 @@
+gene,uniprot,position,wt_aa,mut_aa,gene_role,note
+TP53,P04637,175,R,H,TSG,DNA-binding domain structural hotspot
+TP53,P04637,245,G,S,TSG,DNA-binding domain structural hotspot
+TP53,P04637,248,R,Q,TSG,DNA-contact residue
+TP53,P04637,273,R,H,TSG,DNA-contact residue
+TP53,P04637,282,R,W,TSG,DNA-binding domain hotspot
+TP53,P04637,220,Y,C,TSG,destabilising core mutation
+PTEN,P60484,130,R,Q,TSG,phosphatase active site
+PTEN,P60484,129,G,E,TSG,lipid-phosphatase dead
+PTEN,P60484,173,R,C,TSG,C2 domain recurrent
+VHL,P40337,167,R,Q,TSG,elongin-binding / VHL disease
+VHL,P40337,98,Y,H,TSG,recurrent ccRCC
+KRAS,P01116,12,G,D,Oncogene,GTPase switch hotspot
+KRAS,P01116,12,G,V,Oncogene,GTPase switch hotspot
+KRAS,P01116,13,G,D,Oncogene,GTPase switch hotspot
+KRAS,P01116,61,Q,H,Oncogene,catalytic glutamine
+NRAS,P01111,12,G,D,Oncogene,GTPase switch hotspot
+NRAS,P01111,61,Q,K,Oncogene,catalytic glutamine
+BRAF,P15056,600,V,E,Oncogene,constitutive kinase activation
+PIK3CA,P42336,542,E,K,Oncogene,helical domain hotspot
+PIK3CA,P42336,545,E,K,Oncogene,helical domain hotspot
+PIK3CA,P42336,1047,H,R,Oncogene,kinase domain hotspot
+EGFR,P00533,858,L,R,Oncogene,activating kinase mutation
+EGFR,P00533,719,G,S,Oncogene,activating kinase mutation
+IDH1,O75874,132,R,H,Oncogene,neomorphic 2-HG production
+IDH1,O75874,132,R,C,Oncogene,neomorphic 2-HG production
