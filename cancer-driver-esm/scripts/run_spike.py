@@ -216,9 +216,15 @@ def main() -> int:
     for v, s in zip(variants, scores):
         v["score"] = s
 
+    # Record the run's settings in the CSV itself. Without this you cannot tell
+    # two results files apart a week later, and the robustness sweep depends on it.
+    for v in variants:
+        v["model"] = args.model
+        v["seed"] = args.seed
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     fields = ["gene", "uniprot", "position", "wt_aa", "mut_aa",
-              "gene_role", "category", "label", "note", "score"]
+              "gene_role", "category", "label", "note", "score", "model", "seed"]
     with args.out.open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=fields)
         writer.writeheader()

@@ -162,3 +162,29 @@ scripts/run_spike.py       stage 1 end to end
 - CIViC — open, CC0, no registration required
 - PanCanAtlas / MC3 — pan-cancer somatic mutation calls
 - COSMIC Cancer Gene Census or the Vogelstein et al. 2013 list — oncogene vs. TSG labels
+
+
+## Results from stage 1
+I initially predicted that the scores from ESM-2 would detect tumor suppressor drivers, as loss of function is measured throguh evolutionary constraint, while in contrast, the oncogene drivers would be detected more poorly, as activation of these genes would not appear to be damaging.
+
+Through the process of testing on this, I used the ESM-2 35M parameter model (the weakest), the ESM-2 150M parameter model, and the ESM-2 650M parameter model (strongest of the ones I tested). My hypothesis was only supported once I tested on the second two models. 
+
+To produce these results, I tested each driver as a percentile against 50 random missense controls from the same protein. 
+
+| Model      | TSG median | Oncogene median | Effect |
+|------------|------------|-----------------|--------|
+| ESM-2 35M  | 25         | 25              | unusable (8 controls/gene) |
+| ESM-2 150M | 8          | 40              | −0.74 |
+| ESM-2 650M | 20         | 41              | −0.46 |
+
+![Driver percentiles within protein, across model sizes](results/normalised.png)
+
+*Each point is one driver, scored against 50 random controls from the same
+protein. The vertical line at 50 marks "indistinguishable from random." TSG
+drivers sit left of it; oncogene drivers straddle it.*
+
+# Limitations
+- Only 25 drivers across 9 genes --> none of these results are established, but helps to support a hypothesis to test on thousands of variants
+- This comparison was examined several ways before settling on a specific framing
+- Raw scores are not comparable across model sizes
+
