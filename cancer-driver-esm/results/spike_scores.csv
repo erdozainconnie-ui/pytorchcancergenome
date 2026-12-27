@@ -1,0 +1,98 @@
+gene,uniprot,position,wt_aa,mut_aa,gene_role,category,label,note,score
+TP53,P04637,175,R,H,TSG,TSG driver,1,DNA-binding domain structural hotspot,-0.5154569149017334
+TP53,P04637,245,G,S,TSG,TSG driver,1,DNA-binding domain structural hotspot,0.5225129127502441
+TP53,P04637,248,R,Q,TSG,TSG driver,1,DNA-contact residue,-0.437819242477417
+TP53,P04637,273,R,H,TSG,TSG driver,1,DNA-contact residue,-1.1408610343933105
+TP53,P04637,282,R,W,TSG,TSG driver,1,DNA-binding domain hotspot,-1.4662516117095947
+TP53,P04637,220,Y,C,TSG,TSG driver,1,destabilising core mutation,0.1798534393310547
+PTEN,P60484,130,R,Q,TSG,TSG driver,1,phosphatase active site,-8.66957950592041
+PTEN,P60484,129,G,E,TSG,TSG driver,1,lipid-phosphatase dead,-9.985554695129395
+PTEN,P60484,173,R,C,TSG,TSG driver,1,C2 domain recurrent,-8.276021957397461
+VHL,P40337,167,R,Q,TSG,TSG driver,1,elongin-binding / VHL disease,-0.8083982467651367
+VHL,P40337,98,Y,H,TSG,TSG driver,1,recurrent ccRCC,-0.2766227722167969
+KRAS,P01116,12,G,D,Oncogene,Oncogene driver,1,GTPase switch hotspot,-4.496791839599609
+KRAS,P01116,12,G,V,Oncogene,Oncogene driver,1,GTPase switch hotspot,-3.965926170349121
+KRAS,P01116,13,G,D,Oncogene,Oncogene driver,1,GTPase switch hotspot,-4.62659215927124
+KRAS,P01116,61,Q,H,Oncogene,Oncogene driver,1,catalytic glutamine,-2.7878849506378174
+NRAS,P01111,12,G,D,Oncogene,Oncogene driver,1,GTPase switch hotspot,-4.567159175872803
+NRAS,P01111,61,Q,K,Oncogene,Oncogene driver,1,catalytic glutamine,-5.405882835388184
+BRAF,P15056,600,V,E,Oncogene,Oncogene driver,1,constitutive kinase activation,-1.0781381130218506
+PIK3CA,P42336,542,E,K,Oncogene,Oncogene driver,1,helical domain hotspot,0.1255660057067871
+PIK3CA,P42336,545,E,K,Oncogene,Oncogene driver,1,helical domain hotspot,0.006571769714355469
+PIK3CA,P42336,1047,H,R,Oncogene,Oncogene driver,1,kinase domain hotspot,0.5734720230102539
+EGFR,P00533,858,L,R,Oncogene,Oncogene driver,1,activating kinase mutation,-4.858983993530273
+EGFR,P00533,719,G,S,Oncogene,Oncogene driver,1,activating kinase mutation,-5.143237113952637
+IDH1,O75874,132,R,H,Oncogene,Oncogene driver,1,neomorphic 2-HG production,-0.28142690658569336
+IDH1,O75874,132,R,C,Oncogene,Oncogene driver,1,neomorphic 2-HG production,-0.6379857063293457
+TP53,P04637,7,D,R,TSG,Random control,0,random control,-0.11143732070922852
+TP53,P04637,16,Q,P,TSG,Random control,0,random control,1.0597094297409058
+TP53,P04637,30,N,M,TSG,Random control,0,random control,-0.07333803176879883
+TP53,P04637,104,Q,M,TSG,Random control,0,random control,-1.3396906852722168
+TP53,P04637,119,A,W,TSG,Random control,0,random control,-1.538297176361084
+TP53,P04637,197,V,G,TSG,Random control,0,random control,0.0772099494934082
+TP53,P04637,246,M,T,TSG,Random control,0,random control,0.8971378803253174
+TP53,P04637,330,L,Q,TSG,Random control,0,random control,0.014426231384277344
+PTEN,P60484,2,T,L,TSG,Random control,0,random control,0.3465914726257324
+PTEN,P60484,14,R,K,TSG,Random control,0,random control,0.2884039878845215
+PTEN,P60484,158,V,I,TSG,Random control,0,random control,-0.07853317260742188
+PTEN,P60484,223,K,A,TSG,Random control,0,random control,-1.961867332458496
+PTEN,P60484,295,L,A,TSG,Random control,0,random control,-0.5957803726196289
+PTEN,P60484,308,R,D,TSG,Random control,0,random control,1.283073902130127
+PTEN,P60484,342,K,A,TSG,Random control,0,random control,-1.8104898929595947
+PTEN,P60484,403,V,P,TSG,Random control,0,random control,-0.5636594295501709
+VHL,P40337,54,M,R,TSG,Random control,0,random control,2.1967530250549316
+VHL,P40337,81,P,R,TSG,Random control,0,random control,-0.17751431465148926
+VHL,P40337,97,P,I,TSG,Random control,0,random control,-1.014021873474121
+VHL,P40337,109,I,V,TSG,Random control,0,random control,0.08466804027557373
+VHL,P40337,129,L,D,TSG,Random control,0,random control,-1.1083080768585205
+VHL,P40337,134,E,N,TSG,Random control,0,random control,-0.6554300785064697
+VHL,P40337,160,E,R,TSG,Random control,0,random control,0.024995803833007812
+VHL,P40337,213,D,V,TSG,Random control,0,random control,-0.01215052604675293
+KRAS,P01116,16,K,R,Oncogene,Random control,0,random control,-6.464241027832031
+KRAS,P01116,59,A,P,Oncogene,Random control,0,random control,-5.696081161499023
+KRAS,P01116,71,Y,L,Oncogene,Random control,0,random control,-3.8053908348083496
+KRAS,P01116,80,C,I,Oncogene,Random control,0,random control,3.1327242851257324
+KRAS,P01116,92,D,S,Oncogene,Random control,0,random control,0.08654618263244629
+KRAS,P01116,98,E,K,Oncogene,Random control,0,random control,-1.2782011032104492
+KRAS,P01116,136,S,H,Oncogene,Random control,0,random control,-0.9317448139190674
+KRAS,P01116,168,L,V,Oncogene,Random control,0,random control,-0.31897640228271484
+NRAS,P01111,9,V,C,Oncogene,Random control,0,random control,-1.1969075202941895
+NRAS,P01111,17,S,P,Oncogene,Random control,0,random control,-8.905610084533691
+NRAS,P01111,43,Q,H,Oncogene,Random control,0,random control,-0.6795070171356201
+NRAS,P01111,49,E,N,Oncogene,Random control,0,random control,-2.351053237915039
+NRAS,P01111,73,R,D,Oncogene,Random control,0,random control,-5.23172664642334
+NRAS,P01111,117,K,V,Oncogene,Random control,0,random control,-7.763068199157715
+NRAS,P01111,132,E,L,Oncogene,Random control,0,random control,-2.0289359092712402
+NRAS,P01111,158,T,W,Oncogene,Random control,0,random control,-2.9534878730773926
+BRAF,P15056,40,D,W,Oncogene,Random control,0,random control,-3.392526626586914
+BRAF,P15056,176,T,P,Oncogene,Random control,0,random control,-1.4915872812271118
+BRAF,P15056,310,T,V,Oncogene,Random control,0,random control,-0.35790395736694336
+BRAF,P15056,435,R,E,Oncogene,Random control,0,random control,-0.21389245986938477
+BRAF,P15056,536,S,R,Oncogene,Random control,0,random control,-6.483201503753662
+BRAF,P15056,584,L,W,Oncogene,Random control,0,random control,-8.736520767211914
+BRAF,P15056,605,S,A,Oncogene,Random control,0,random control,-0.9781301021575928
+BRAF,P15056,764,P,H,Oncogene,Random control,0,random control,-0.6699972152709961
+PIK3CA,P42336,112,I,P,Oncogene,Random control,0,random control,-0.28835272789001465
+PIK3CA,P42336,437,V,H,Oncogene,Random control,0,random control,-0.39319753646850586
+PIK3CA,P42336,470,T,Y,Oncogene,Random control,0,random control,-0.08149242401123047
+PIK3CA,P42336,541,S,N,Oncogene,Random control,0,random control,-0.5069611072540283
+PIK3CA,P42336,670,H,Y,Oncogene,Random control,0,random control,0.6626405715942383
+PIK3CA,P42336,676,H,A,Oncogene,Random control,0,random control,0.7477536201477051
+PIK3CA,P42336,814,L,K,Oncogene,Random control,0,random control,-7.109006881713867
+PIK3CA,P42336,988,Y,S,Oncogene,Random control,0,random control,-5.483010768890381
+EGFR,P00533,94,N,E,Oncogene,Random control,0,random control,-0.7009532451629639
+EGFR,P00533,278,D,E,Oncogene,Random control,0,random control,1.7832669019699097
+EGFR,P00533,490,I,D,Oncogene,Random control,0,random control,-2.315415382385254
+EGFR,P00533,506,C,R,Oncogene,Random control,0,random control,-6.650646686553955
+EGFR,P00533,599,V,Y,Oncogene,Random control,0,random control,1.38832426071167
+EGFR,P00533,638,T,W,Oncogene,Random control,0,random control,-3.01898193359375
+EGFR,P00533,913,K,Q,Oncogene,Random control,0,random control,0.2880992889404297
+EGFR,P00533,951,W,Y,Oncogene,Random control,0,random control,-7.045594692230225
+IDH1,O75874,6,S,T,Oncogene,Random control,0,random control,0.0009741783142089844
+IDH1,O75874,34,Y,F,Oncogene,Random control,0,random control,0.062068939208984375
+IDH1,O75874,49,R,L,Oncogene,Random control,0,random control,1.2362992763519287
+IDH1,O75874,342,H,I,Oncogene,Random control,0,random control,1.3560082912445068
+IDH1,O75874,355,F,G,Oncogene,Random control,0,random control,-0.8951816558837891
+IDH1,O75874,397,F,V,Oncogene,Random control,0,random control,0.4145832061767578
+IDH1,O75874,405,L,T,Oncogene,Random control,0,random control,-1.1150622367858887
+IDH1,O75874,410,A,E,Oncogene,Random control,0,random control,0.9111918210983276
