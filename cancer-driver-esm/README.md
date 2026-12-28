@@ -1,15 +1,13 @@
-# Predicting cancer driver mutations from protein language model embeddings
+# Cancer driver mutation prediction from protein language model embeddings
 
 Can a protein language model tell a **driver** mutation from a **passenger** one?
 
-A tumour genome carries thousands of somatic mutations. Only a handful are drivers —
-mutations that conferred a selective growth advantage. The rest are passengers, carried
-along as the clone expanded. Telling them apart from sequence alone is the question this
-project attacks.
+**Finding:** zero-shot ESM-2 conservation scores detect tumour-suppressor drivers
+(median 8th–20th percentile against random missense in the same protein) but not
+oncogene drivers (41st) — all three PIK3CA hotspots score at or above the median.
+Established across 3 model scales and 5 control seeds. [Details below.](#result-stage-1)
 
-**Status:** stage 1 of 7 (the ten-protein spike). See the roadmap below.
-
----
+**Status:** Stage 1 complete. Stages 2–7 in development; see roadmap.
 
 ## Why this is harder than it looks
 
@@ -163,6 +161,10 @@ scripts/run_spike.py       stage 1 end to end
 - PanCanAtlas / MC3 — pan-cancer somatic mutation calls
 - COSMIC Cancer Gene Census or the Vogelstein et al. 2013 list — oncogene vs. TSG labels
 
+Hotspot calls from cancerhotspots.org (Chang et al.). Somatic mutation calls from
+the TCGA PanCanAtlas MC3 project, used under the GDC open-access data policy.
+Protein sequences from UniProt.
+
 
 ## Results from stage 1
 I initially predicted that the scores from ESM-2 would detect tumor suppressor drivers, as loss of function is measured throguh evolutionary constraint, while in contrast, the oncogene drivers would be detected more poorly, as activation of these genes would not appear to be damaging.
@@ -188,3 +190,12 @@ drivers sit left of it; oncogene drivers straddle it.*
 - This comparison was examined several ways before settling on a specific framing
 - Raw scores are not comparable across model sizes
 
+## Limitations from stage 2
+- 17 of 181 genes (GNAS, EZH2, FGFR1, CIC, MYD88, ...) are excluded because
+  cancerhotspots numbers them against a transcript that differs from the UniProt
+  canonical isoform, producing a 100% wild-type mismatch. Partial rescue of such
+  a gene would yield a biased subset, so whole genes are dropped. A future
+  version could map cancerhotspots' Ensembl transcript IDs to matching UniProt
+  isoforms and recover them.
+- HIST1H3B/HIST1H3C are unmapped: HGNC renamed the histone cluster (H3C2/H3C3)
+  and the hotspot source still uses legacy symbols.
