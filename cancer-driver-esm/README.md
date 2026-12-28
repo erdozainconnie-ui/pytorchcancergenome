@@ -104,10 +104,10 @@ not accidentally scoring the wild-type residue against itself.
 ## Roadmap
 
 - [x] **1. Spike** — ten proteins, hand-curated variants, zero-shot only
-- [ ] **2. Real labels** — positives from CIViC and cancerhotspots.org; optionally OncoKB
+- [x] **2. Real labels** — positives from CIViC and cancerhotspots.org; optionally OncoKB
       and COSMIC CMC (both need registration; academic use of OncoKB is free but requires
       a licence and API token)
-- [ ] **3. Honest negatives** — somatic missense from the PanCanAtlas MC3 MAF, restricted
+- [x] **3. Honest negatives** — somatic missense from the PanCanAtlas MC3 MAF, restricted
       to the *same genes* as the positives, so gene identity cannot be a shortcut.
       Also build a naive gnomAD-common-variant negative set for comparison.
 - [ ] **4. Embedding cache** — one ESM pass per protein, stored in HDF5. Never run ESM
@@ -199,3 +199,9 @@ drivers sit left of it; oncogene drivers straddle it.*
   isoforms and recover them.
 - HIST1H3B/HIST1H3C are unmapped: HGNC renamed the histone cluster (H3C2/H3C3)
   and the hotspot source still uses legacy symbols.
+- MC3 rows flagged `oxog`, `wga`, `nonpreferredpair` or `native_wga_mix` are
+  excluded. These are sequencing and sample-handling artifacts with characteristic
+  mutational signatures; since they appear only in the negative class, including
+  them would let a model separate classes by artifact spectrum rather than biology.
+- 10 of 164 genes contribute positives but no negatives (no non-hotspot missense
+  observed in MC3).
