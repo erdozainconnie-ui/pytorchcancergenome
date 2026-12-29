@@ -110,13 +110,13 @@ not accidentally scoring the wild-type residue against itself.
 - [x] **3. Honest negatives** — somatic missense from the PanCanAtlas MC3 MAF, restricted
       to the *same genes* as the positives, so gene identity cannot be a shortcut.
       Also build a naive gnomAD-common-variant negative set for comparison.
-- [ ] **4. Embedding cache** — one ESM pass per protein, stored in HDF5. Never run ESM
+- [X] **4. Embedding cache** — one ESM pass per protein, stored in HDF5. Never run ESM
       inside the training loop.
-- [ ] **5. Baselines** — majority class, zero-shot LLR, BLOSUM62 logistic regression,
+- [X] **5. Baselines** — majority class, zero-shot LLR, BLOSUM62 logistic regression,
       gradient boosting on hand-built features. **Run these before the neural net.**
-- [ ] **6. Supervised head** — small MLP over the embedding at the mutated position plus
+- [X] **6. Supervised head** — small MLP over the embedding at the mutated position plus
       the zero-shot score. `BCEWithLogitsLoss` with `pos_weight`.
-- [ ] **7. The analysis that matters** — see below
+- [X] **7. The analysis that matters** — see below
 
 ## Evaluation discipline
 
@@ -205,3 +205,159 @@ drivers sit left of it; oncogene drivers straddle it.*
   them would let a model separate classes by artifact spectrum rather than biology.
 - 10 of 164 genes contribute positives but no negatives (no non-hotspot missense
   observed in MC3).
+
+
+  ## Result (stage 5): baselines on 22,870 variants
+
+Positives are recurrent missense hotspots; negatives are non-recurrent somatic
+missense **in the same genes**. 5-fold cross-validation, grouped by gene so no
+gene appears in both train and test.
+
+| Model | AUROC | AUPRC |
+|---|---|---|
+| prevalence floor | 0.500 | 0.091 |
+| **zero-shot ESM-2 (no training)** | **0.700 ± 0.059** | **0.175 ± 0.082** |
+| ESM embedding linear probe | 0.628 ± 0.046 | 0.167 ± 0.057 |
+| gradient boosting (AA properties) | 0.623 ± 0.021 | 0.157 ± 0.077 |
+| BLOSUM62 alone | 0.584 ± 0.035 | 0.117 ± 0.065 |
+
+**Nothing trained beat the untrained score.** Zero-shot, the embedding probe and
+gradient boosting all sit between AUPRC 0.157 and 0.175 with overlapping
+error bars — the differences between them are not meaningful at this fold
+variance. The honest claim is that training on ESM embeddings did not improve on
+simply asking ESM how surprising the substitution is.
+
+Hand-built amino-acid properties (0.157) essentially match a 1280-dimensional
+learned representation (0.167). That is worth stating plainly.
+
+### Leakage inflates this task by +0.42 AUPRC
+
+Same model, same features, only the split changes:
+
+| Split | AUPRC |
+|---|---|
+| random | 0.589 |
+| grouped by gene | 0.167 |
+| grouped by sequence similarity | 0.165 |
+
+A random split **more than triples** apparent performance. Residues within one
+protein have highly correlated ESM representations, so a random split lets the
+model identify the protein and recall its label rate rather than learn anything
+about variant effect. The 0.589 is the number this project would have reported
+with the standard careless setup.
+
+Homology grouping (k-mer clustering, merging 164 genes into 155 groups) changed
+nothing — 0.165 vs 0.167. Gene-level splitting already removes the leakage;
+paralog structure contributes essentially none of it here.
+
+### Why the absolute numbers are low
+
+AUPRC 0.167 against a 0.091 floor is ~1.8x — modest but real. This task
+separates hotspots from passengers *within the same gene*, which is considerably
+harder than the common framing of driver genes versus background genes.
+Published driver predictors report better numbers, typically using gene-level
+features, structural data, and often without homology-aware splits.
+
+The low number is a consequence of the evaluation design, not a failure of it.
+
+
+## Result (stage 7): the stage 1 finding does not replicate
+
+Stage 1, on 25 hand-picked variants scored against random controls, found that
+conservation detects tumour-suppressor drivers and misses oncogene drivers.
+Stage 7 tested that on 22,870 variants with real passengers from the same genes,
+using within-gene AUROC — the direct generalisation of stage 1's "percentile
+within own protein."
+
+**The finding did not survive. The direction of the apparent effect depends
+entirely on which gene-annotation source is used.**
+
+| Analysis | TSG | Oncogene | Direction | p |
+|---|---|---|---|---|
+| Stage 1 (25 variants, random controls) | 8–20th pct | 41st pct | TSG better | ~0.02 |
+| Stage 7, hand-curated labels (15 vs 21 genes) | 0.627 | 0.717 | Oncogene better | ~0.07 |
+| Stage 7, COSMIC CGC labels (26 vs 37 genes) | 0.726 | 0.678 | TSG better | 0.21 |
+
+Within the COSMIC-labelled run the four models also disagree with each other:
+
+| Model | TSG | Oncogene | Effect | p |
+|---|---|---|---|---|
+| zero-shot ESM-2 | 0.726 | 0.678 | +0.12 | 0.21 |
+| ESM embedding probe | 0.689 | 0.607 | +0.06 | 0.34 |
+| gradient boosting | 0.598 | 0.630 | −0.16 | 0.86 |
+| BLOSUM62 | 0.561 | 0.603 | −0.29 | 0.98 |
+
+Nothing reaches significance in any direction. The best p-value across all
+three analyses and four models is 0.21.
+
+**Conclusion: there is no reliable oncogene/tumour-suppressor difference
+detectable in this data.** The stage 1 result was a small-sample artifact
+(11 vs 14 variants), and its apparent replication or reversal at scale is
+determined by annotation choices rather than by the data.
+
+### Why the dichotomy fails
+
+**The categories are leaky.** COSMIC annotates 71 of 581 genes as *both*
+oncogene and tumour suppressor — including TP53, CREBBP, WT1 and NTRK1.
+Nineteen of the 63 labelled genes in this analysis fall into "Both" and are
+excluded from the comparison. When a sixth of annotated cancer genes do not fit
+a binary, that binary is doing less work than it appears to.
+
+**Per-gene variation dwarfs role variation.** Within-gene AUROC ranges from
+0.225 (TP63) to 0.963 (CREBBP), a spread of 0.74. The largest gap between role
+medians across all four models is 0.09. Gene identity explains roughly eight
+times more than role does.
+
+### What does hold
+
+63 of 75 genes score above chance, with a median within-gene AUROC of 0.711.
+Conservation-based scoring separates hotspots from passengers in most genes;
+it just doesn't do so along the oncogene/TSG axis.
+
+Two individual results from stage 1 did replicate:
+PIK3CA scores 0.427 — below chance, consistent with stage 1 finding all three
+of its hotspots invisible. IDH1 scores 0.932, consistent with stage 1 detecting
+R132H/C strongly.
+
+### Methodological note
+
+Three analyses of the same hypothesis gave three different answers. The gene
+labels were expanded only after the first stage 7 result, so the third analysis
+is descriptive rather than confirmatory. No further annotation source was tried,
+because a fourth test would be selecting for an outcome rather than measuring one.
+
+### What actually predicts separability
+
+The oncogene/TSG axis explained almost nothing. Testing nine gene-level
+properties against within-gene AUROC (n=75 genes) found a different answer:
+
+| Property | Spearman rho | p |
+|---|---|---|
+| hotspot_spread (sd of hotspot positions / protein length) | −0.410 | 0.0003 |
+| n_hotspot_residues | −0.404 | 0.0003 |
+| spread_ratio (hotspot spread / passenger spread) | −0.383 | 0.0007 |
+| n_pos | −0.262 | 0.023 |
+| prevalence | −0.247 | 0.033 |
+| length | +0.170 | 0.146 |
+
+Three survive Bonferroni correction for nine tests (p < 0.0056). They are
+collinear and represent one finding: **conservation-based scoring works when a
+gene's drivers are concentrated at a few residues and fails when they are
+dispersed across a domain.**
+
+`spread_ratio` was pre-registered as the expected dominant factor, with the
+predicted direction and the prediction that it would outrank n_pos, length and
+prevalence. Both held. The prediction is recorded in the docstring of
+`scripts/analyze_gene_properties.py`.
+
+This subsumes the oncogene/TSG result. Oncogene hotspots tend to concentrate at
+catalytic residues and tumour suppressor mutations tend to disperse across a
+domain, so role was a noisy proxy for concentration. Exceptions that the role
+model could not explain — CREBBP (TSG, 0.963), PIK3CB (oncogene, 0.258) — are
+not anomalies under the concentration account.
+
+**Limitations:** rho = −0.41 is ~17% of rank variance. With 75 genes this is
+hypothesis-generating. Two checks remain outstanding: whether concentrated genes
+are systematically higher or merely more variable (concentrated hotspots give
+near-identical scores to all a gene's positives, so AUROC becomes all-or-nothing),
+and whether spread predicts AUROC independently of n_pos.
